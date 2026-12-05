@@ -33,7 +33,7 @@ jobs:
         run: pnpm build all
 
       - name: Run Vitest
-        run: pnpm test
+        run: pnpm test --reporter=default --reporter=junit --outputFile.junit=qf-reports/vitest.xml
 
       - name: Run React tests against React 18 (production mode)
         # React 18 StrictMode (dev) still creates throwaway nodes (#1784), so
@@ -56,3 +56,18 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+
+      - name: Check for a Qualflare token
+        id: qualflare
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: echo "enabled=${{ secrets.QF_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload results to Qualflare
+        if: ${{ !cancelled() && steps.qualflare.outputs.enabled == 'true' }}
+        continue-on-error: true
+        uses: Qualflare/qualflare-action@v1
+        with:
+          token: ${{ secrets.QF_TOKEN }}
+          project: "formkit-formkit"
+          results: "qf-reports/*.xml"
