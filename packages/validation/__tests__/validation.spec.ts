@@ -703,6 +703,24 @@ describe('validation rule sequencing', () => {
     expect(node.store).not.toHaveProperty('rule_longrun')
   })
 
+  it('clears the validating message when the rules are removed during an async run', async () => {
+    const form = createNode({ type: 'group' })
+    form.ledger.count('validating', (m) => m.key === 'validating')
+    form.ledger.count('blocking', (m) => m.blocking)
+    const child = createNode({
+      parent: form,
+      plugins: [validationPlugin],
+      props: { validation: 'exists' },
+      value: 'bar',
+    })
+    expect(form.ledger.value('validating')).toBe(1)
+    child.props.validation = ''
+    await new Promise((r) => setTimeout(r, 150))
+    expect(child.store).not.toHaveProperty('validating')
+    expect(form.ledger.value('validating')).toBe(0)
+    expect(form.ledger.value('blocking')).toBe(0)
+  })
+
   it('runs skipEmpty rules without preceding rules once the field has a value', async () => {
     const node = createNode({
       value: '',

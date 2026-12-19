@@ -271,6 +271,10 @@ function validate(
         })
       )
     })
+  } else {
+    // With no rules left to run there is no run to complete, so clear any
+    // validating message left behind by a run that was just abandoned.
+    node.store.remove(validatingMessage.key)
   }
 }
 
