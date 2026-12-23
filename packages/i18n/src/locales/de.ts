@@ -8,7 +8,7 @@ import {
  * language. Feel free to add additional helper methods to libs/formats if it
  * assists in creating good validation messages for your locale.
  */
-import { sentence as s, list, date } from '../formatters'
+import { sentence as s, list, date, order } from '../formatters'
 import { FormKitLocaleMessages } from '../i18n'
 
 /**
@@ -288,8 +288,9 @@ const validation: FormKitValidationMessages = {
       return `Dieses Feld wurde falsch konfiguriert und kann nicht übermittelt werden.`
       /* </i18n> */
     }
+    const [a, b] = order(args[0], args[1])
     /* <i18n case="Shown when the user-provided value is not between two numbers."> */
-    return `${s(name)} muss zwischen ${args[0]} und ${args[1]} sein.`
+    return `${s(name)} muss zwischen ${a} und ${b} liegen.`
     /* </i18n> */
   },
 
