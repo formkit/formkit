@@ -726,6 +726,11 @@ export type FormKitOptions = Partial<
      * For internal use only.
      */
     schemaAlias: string
+    /**
+     * For internal use only. Counters used instead of the module level ones to
+     * generate default ids and names.
+     */
+    __counter: { id: number; name: number }
   }
 >
 
@@ -1869,7 +1874,12 @@ export function names(children: FormKitNode[]): {
  */
 function createName(options: FormKitOptions): string | symbol {
   if (options.parent?.type === 'list') return useIndex
-  return options.name || `${options.props?.type || 'input'}_${++nameCount}`
+  return (
+    options.name ||
+    `${options.props?.type || 'input'}_${
+      options.__counter ? ++options.__counter.name : ++nameCount
+    }`
+  )
 }
 
 /**
@@ -3481,7 +3491,11 @@ function nodeInit<V>(
   // Sets the initial props and initial ID if not provided.
   Object.assign(
     node.props,
-    hasInitialId ? {} : { id: `input_${idCount++}` },
+    hasInitialId
+      ? {}
+      : {
+          id: `input_${options.__counter ? options.__counter.id++ : idCount++}`,
+        },
     options.props ?? {}
   )
   node.props._emit = true

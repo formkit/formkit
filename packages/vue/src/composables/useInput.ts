@@ -38,6 +38,7 @@ import {
   onBeforeUnmount,
   onMounted,
   SetupContext,
+  App,
 } from 'vue'
 import { FormKitInputs } from '@formkit/inputs'
 import { optionsSymbol } from '../plugin'
@@ -52,6 +53,22 @@ interface FormKitComponentListeners {
 }
 
 const isBrowser = typeof window !== 'undefined'
+
+/**
+ * Counters for default ids and names, one set per app. Only used during SSR,
+ * where concurrent requests share the module level counters.
+ */
+const ssrCounters = new WeakMap<App, { id: number; name: number }>()
+
+/**
+ * Gets (or creates) the SSR counters of an app.
+ * @param app - The Vue app being rendered
+ */
+function ssrCounter(app: App) {
+  let counter = ssrCounters.get(app)
+  if (!counter) ssrCounters.set(app, (counter = { id: 0, name: 0 }))
+  return counter
+}
 
 /**
  * Props that are extracted from the attrs object.
@@ -247,6 +264,10 @@ export function useInput<
         props: initialProps,
         index: props.index,
         sync: !!undefine(context.attrs.sync || context.attrs.dynamic),
+        __counter:
+          !isBrowser && instance
+            ? ssrCounter(instance.appContext.app)
+            : undefined,
       },
       false,
       true
