@@ -20,6 +20,22 @@ describe('i18n plugin', () => {
     expect(node.store.required_rule.value).toBe('Foobar is required.')
   })
 
+  it('orders numeric bounds in the German between message', () => {
+    const node = createNode({ plugins: [i18n] })
+    node.config.locale = 'de'
+    const message = createMessage({
+      type: 'validation',
+      key: 'between',
+      meta: {
+        messageKey: 'between',
+        i18nArgs: [{ node, name: 'Alter', args: ['10', '2'] }],
+      },
+      value: 'Invalid',
+    })
+    node.store.set(message)
+    expect(node.store.between.value).toBe('Alter muss zwischen 2 und 10 liegen.')
+  })
+
   it('can change translation when the locale changes', () => {
     const i18n = createI18nPlugin({
       en: { ui: { remove: 'Delete' } },
