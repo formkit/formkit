@@ -76,6 +76,7 @@ import bnb from './icons/crypto/Bnb'
 import cardano from './icons/crypto/Cardano'
 import dogecoin from './icons/crypto/Dogecoin'
 import ethereum from './icons/crypto/Ethereum'
+import nano from './icons/crypto/Nano'
 import solana from './icons/crypto/Solana'
 import tether from './icons/crypto/Tether'
 import usdc from './icons/crypto/Usdc'
@@ -245,6 +246,7 @@ export const cryptoIcons = {
   cardano,
   dogecoin,
   ethereum,
+  nano,
   solana,
   tether,
   usdc,
@@ -277,6 +279,7 @@ export const applicationIcons = {
   cardano,
   dogecoin,
   ethereum,
+  nano,
   solana,
   tether,
   usdc,
@@ -429,6 +432,7 @@ export const icons = {
   minimize,
   month,
   multiCurrency,
+  nano,
   number,
   open,
   password,
@@ -573,6 +577,7 @@ export {
   minimize,
   month,
   multiCurrency,
+  nano,
   number,
   open,
   password,
