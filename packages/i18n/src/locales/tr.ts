@@ -410,7 +410,7 @@ const validation: FormKitValidationMessages = {
       /* </i18n> */
     }
     /* <i18n case="Shown when the user-provided value is greater than the maximum number supplied to the rule."> */
-    return `${s(name)} en azından ${args[0]} uzunluğunda veya ona eşit olmalı.`
+    return `${s(name)} en fazla ${args[0]} olmalı.`
     /* </i18n> */
   },
 
@@ -440,7 +440,7 @@ const validation: FormKitValidationMessages = {
       /* </i18n> */
     }
     /* <i18n case="Shown when the user-provided value is less than the minimum number supplied to the rule."> */
-    return `${s(name)} en azından ${args[0]} uzunluğunda olmalı.`
+    return `${s(name)} en az ${args[0]} olmalı.`
     /* </i18n> */
   },
 

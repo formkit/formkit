@@ -20,6 +20,25 @@ describe('i18n plugin', () => {
     expect(node.store.required_rule.value).toBe('Foobar is required.')
   })
 
+  it.each([
+    ['max', '11', 'Yaş en fazla 10 olmalı.'],
+    ['min', '9', 'Yaş en az 10 olmalı.'],
+  ])('describes the numeric %s bound in Turkish', (key, value, expected) => {
+    const node = createNode({
+      value,
+      config: { locale: 'tr' },
+      plugins: [i18n],
+    })
+    const message = node.t({
+      type: 'validation',
+      key,
+      value: 'Invalid',
+      meta: { i18nArgs: [{ node, name: 'yaş', args: ['10'] }] },
+    })
+    expect(message).toBe(expected)
+    node.destroy()
+  })
+
   it('can change translation when the locale changes', () => {
     const i18n = createI18nPlugin({
       en: { ui: { remove: 'Delete' } },
