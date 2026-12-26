@@ -43,11 +43,11 @@ const ui: FormKitLocaleMessages = {
   /**
    * Shown on buttons that move fields up in a list.
    */
-  moveUp: 'Déplacez-vous',
+  moveUp: 'Déplacer vers le haut',
   /**
    * Shown on buttons that move fields down in a list.
    */
-  moveDown: 'Déplacez-vous',
+  moveDown: 'Déplacer vers le bas',
   /**
    * Shown when something is actively loading.
    */
