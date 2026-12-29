@@ -139,7 +139,7 @@ const validation: FormKitValidationMessages = {
    */
   alpha({ name }) {
     /* <i18n case="Shown when the user-provided value contains non-alphabetical characters."> */
-    return `${s(name)} debe contener solo caractéres alfabéticos.`
+    return `${s(name)} debe contener solo caracteres alfabéticos.`
     /* </i18n> */
   },
 
@@ -366,12 +366,12 @@ const validation: FormKitValidationMessages = {
     const max = Math.max(first, second)
     if (min == 1 && max === Infinity) {
       /* <i18n case="Shown when the length of the user-provided value is not at least one character."> */
-      return `${s(name)} debe tener al menos una letra.`
+      return `${s(name)} debe tener al menos un carácter.`
       /* </i18n> */
     }
     if (min == 0 && max) {
       /* <i18n case="Shown when first argument supplied to the rule is 0, and the user-provided value is longer than the max (the 2nd argument) supplied to the rule."> */
-      return `${s(name)} debe tener como máximo ${max} caractéres.`
+      return `${s(name)} debe tener como máximo ${max} caracteres.`
       /* </i18n> */
     }
     if (min === max) {
@@ -381,11 +381,11 @@ const validation: FormKitValidationMessages = {
     }
     if (min && max === Infinity) {
       /* <i18n case="Shown when the length of the user-provided value is less than the minimum supplied to the rule and there is no maximum supplied to the rule."> */
-      return `${s(name)} debe tener como mínimo ${min} caractéres.`
+      return `${s(name)} debe tener como mínimo ${min} caracteres.`
       /* </i18n> */
     }
     /* <i18n case="Shown when the length of the user-provided value is between the two lengths supplied to the rule."> */
-    return `${s(name)} debe tener entre ${min} y ${max} caractéres.`
+    return `${s(name)} debe tener entre ${min} y ${max} caracteres.`
     /* </i18n> */
   },
 
