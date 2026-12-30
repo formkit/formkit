@@ -369,21 +369,21 @@ const validation: FormKitValidationMessages = {
     }
     if (min == 0 && max) {
       /* <i18n case="Shown when first argument supplied to the rule is 0, and the user-provided value is longer than the max (the 2nd argument) supplied to the rule."> */
-      return `يجب أن يكون ${s(name)} أقل من أو يساوي ${max} حرفًا.`
+      return `يجب ألا يزيد عدد أحرف ${s(name)} عن ${max}.`
       /* </i18n> */
     }
     if (min === max) {
       /* <i18n case="Shown when first and second argument supplied to the rule are the same, and the user-provided value is not any of the arguments supplied to the rule."> */
-      return `يجب أن يتكون ${s(name)} من الأحرف ${max}.`
+      return `يجب أن يكون عدد أحرف ${s(name)} ${max}.`
       /* </i18n> */
     }
     if (min && max === Infinity) {
       /* <i18n case="Shown when the length of the user-provided value is less than the minimum supplied to the rule and there is no maximum supplied to the rule."> */
-      return `يجب أن يكون ${s(name)} أكبر من أو يساوي ${min} حرفًا.`
+      return `يجب ألا يقل عدد أحرف ${s(name)} عن ${min}.`
       /* </i18n> */
     }
     /* <i18n case="Shown when the length of the user-provided value is between the two lengths supplied to the rule."> */
-    return `يجب أن يكون ${s(name)} بين ${min} و ${max} حرفًا.`
+    return `يجب أن يكون عدد أحرف ${s(name)} بين ${min} و ${max}.`
     /* </i18n> */
   },
 
